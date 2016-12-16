@@ -1,1 +1,1 @@
-Welcome to the Git@OSC wiki!
+Welcome to the Cooltools BLE SDK wiki!
