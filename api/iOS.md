@@ -4,7 +4,7 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以�
 
 * CBCentralManager 本机（主设备）
   * 属性
-    * state 当前蓝牙状态（开、关、不支持等）
+     * state 当前蓝牙状态（开、关、不支持等）
   * 方法
     * initWithDelegate:queue: 初始化
     * scanForPeriperalsWithServices:options: 扫描外设
