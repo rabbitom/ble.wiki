@@ -4,31 +4,31 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以�
 
 * CBCentralManager 本机（主设备）
   * 属性
-    * state 当前蓝牙状态（开、关、不支持等）
+     * state 当前蓝牙状态（开、关、不支持等）
   * 方法
-    * initWithDelegate:queue: 初始化
-    * scanForPeriperalsWithServices:options: 扫描外设
-    * connectPeripheral:options: 连接外设
-    * cancelPeripheralConnection:peripheral: 断开连接
+     * initWithDelegate:queue: 初始化
+     * scanForPeriperalsWithServices:options: 扫描外设
+     * connectPeripheral:options: 连接外设
+     * cancelPeripheralConnection:peripheral: 断开连接
   * 委托方法（CBCentralManagerDelegate）
-    * didDiscoverPeripheral:advertisementData:RSSI: 扫描到外设
-    * didConnectPeripheral: 连接到外设
-    * didDisconnectPeripheral:error: 与外设的连接断开
+     * didDiscoverPeripheral:advertisementData:RSSI: 扫描到外设
+     * didConnectPeripheral: 连接到外设
+     * didDisconnectPeripheral:error: 与外设的连接断开
 
 * CBPeripheral 外设（从设备）
   * 方法
-    * discoverServices: 发现服务
-    * discoverCharacteristics:forService: 发现服务下的特征
-    * writeValue:forCharacteristic:type: 写特征
-    * readValueForCharacteristic: 读特征
-    * setNotifyValue:forCharacteristic 打开或关闭特征通知
+     * discoverServices: 发现服务
+     * discoverCharacteristics:forService: 发现服务下的特征
+     * writeValue:forCharacteristic:type: 写特征
+     * readValueForCharacteristic: 读特征
+     * setNotifyValue:forCharacteristic 打开或关闭特征通知
   * 委托方法（CBPeripheralDelegate）
-    * didUpdateValueForCharacteristic:error: 接收到了特征的值
-    * didDiscoverServices:error: 发现了服务
-    * didDiscoverCharacteristicsForService:error: 发现了服务下的特征
+     * didUpdateValueForCharacteristic:error: 接收到了特征的值
+     * didDiscoverServices:error: 发现了服务
+     * didDiscoverCharacteristicsForService:error: 发现了服务下的特征
   * 属性：
-    * Indentifier 系统分配的唯一ID
-    * (NSArray*)services 包含的服务
+     * Indentifier 系统分配的唯一ID
+     * (NSArray*)services 包含的服务
 
 * CBUUID 用于识别服务和特征
   * +UUIDWithString: 用字符串生成UUID
@@ -36,25 +36,25 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以�
 
 * CBService 服务
   * 属性：
-    * UUID
-    * peripheral 所归属的外设
-    * characteristics 包含的特征
+     * UUID
+     * peripheral 所归属的外设
+     * characteristics 包含的特征
 
 * CBCharacteristic 特征
   * 属性
-    * UUID
-    * service 所归属的服务
-    * value 值
-    * properties 属性，即支持的操作
-    * isNotifying 是否开启了通知
+     * UUID
+     * service 所归属的服务
+     * value 值
+     * properties 属性，即支持的操作
+     * isNotifying 是否开启了通知
 
-# 使用步骤和方法
+# 使用步骤和方法
 
 ## 初始化CBCentralManager
 ```
 centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil options:@{CBCentralManagerOptionShowPowerAlertKey:@YES}];
 ```
-其中：
+其中：
 
 * delegate是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
   ```
@@ -66,7 +66,7 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
   ```
   系统回调此方法时，程序应当检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。  
   如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。
-* options是参数字典，如上设置可以在手机蓝牙没有打开的情况下触发系统提示：“打开蓝牙来允许APP连接到配件”，用户点击“设置”就可以直达蓝牙开关设置界面（但打开开关后没有办法快速返回应用，只能退出设置，手动回到APP）。
+* options是参数字典，将CBCentralManagerOptionShowPowerAlertKey设置为YES（默认是NO）可以在手机蓝牙没有打开的情况下触发系统提示：“打开蓝牙来允许APP连接到配件”，用户点击“设置”就可以直达蓝牙开关设置界面（但打开开关后没有办法快速返回应用，只能退出设置，手动回到APP）。
 
 ## 扫描外设
 * 通过调用- (void)scanForPeripheralsWithServices:(nullable NSArray<CBUUID *> *)serviceUUIDs options:(nullable NSDictionary<NSString *, id> *)options方法来扫描Peripheral
