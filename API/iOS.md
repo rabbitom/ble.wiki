@@ -59,11 +59,14 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
 * delegate是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
   ```
   - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
-      NSLog(@"CBCentralManager State: %@", central.state);
+      if(centra.state == CBCentralManagerStatePoweredOn) {
+          //蓝牙已准备好
+      }
   }
   ```
-  系统回调此方法时，程序应检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。
-* options是一个字典，用来定义初始化参数。
+  系统回调此方法时，程序应当检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。  
+  如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。  
+* 如果手机蓝牙没有打开，初始化CBCentralManager会触发系统弹出提示。
 
 ## 扫描外设
 * 通过调用- (void)scanForPeripheralsWithServices:(nullable NSArray<CBUUID *> *)serviceUUIDs options:(nullable NSDictionary<NSString *, id> *)options方法来扫描Peripheral
