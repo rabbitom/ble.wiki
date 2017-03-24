@@ -1,8 +1,10 @@
 # 概览
 官方文档：[Core Bluetooth Programming Guide](https://developer.apple.com/library/content/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/AboutCoreBluetooth/Introduction.html#//apple_ref/doc/uid/TP40013257)  
-iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以“CB”开头，其中主要的类和方法如下：
+iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以“CB”开头。手机通常作为主设备连接其他蓝牙设备，也可以作为从设备被 其他设备搜索和连接，本文只讨论手机作为主设备的情况，有关的类和方法如下：
 
-* CBCentralManager 本机（主设备角色）
+* CBCentralManager 本机（主设备）
+  * 属性
+    * state 当前蓝牙状态（开、关、不支持等）
   * 方法
     * initWithDelegate:queue: 初始化
     * scanForPeriperalsWithServices:options: 扫描外设
@@ -13,7 +15,7 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以�
     * didConnectPeripheral: 连接到外设
     * didDisconnectPeripheral:error: 与外设的连接断开
 
-* CBPeripheral 外设
+* CBPeripheral 外设（从设备）
   * 方法
     * discoverServices: 发现服务
     * discoverCharacteristics:forService: 发现服务下的特征
@@ -45,3 +47,55 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以�
     * value 值
     * properties 属性，即支持的操作
     * isNotifying 是否开启了通知
+
+# 使用步骤和方法
+
+## 初始化CBCentralManager
+```
+centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil options:nil];
+```
+其中：
+
+* delegate是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
+  ```
+  - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
+      NSLog(@"CBCentralManager State: %@", central.state);
+  }
+  ```
+  系统回调此方法时，程序应检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。
+* options是一个字典，用来定义初始化参数。
+
+## 扫描外设
+* 通过调用- (void)scanForPeripheralsWithServices:(nullable NSArray<CBUUID *> *)serviceUUIDs options:(nullable NSDictionary<NSString *, id> *)options方法来扫描Peripheral
+* 搜索到外设后会通过- (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary<NSString *, id> *)advertisementData RSSI:(NSNumber *)RSSI方法回调
+* 停止扫描外设- (void)stopScan
+
+## 连接外设(CBCentralManagerDelegate)
+* 连接外设- (void)connectPeripheral:(CBPeripheral *)peripheral options:(nullable NSDictionary<NSString *, id> *)options
+* -(void)centralManager:(CBCentralManager *)central didConnectPeripheral:(CBPeripheral *)peripheral
+* 断开外设- (void)cancelPeripheralConnection:(CBPeripheral *)peripheral
+
+## 发现服务
+* 回调方法(CBPeripheralDelegate) - (void)peripheral:(CBPeripheral *)peripheral didDiscoverServices:(nullable NSError *)error 返回连接的外设上相关服务
+
+##发现特征
+* 回调方法(CBPeripheralDelegate) - (void)peripheral:(CBPeripheral *)peripheral didDiscoverCharacteristicsForService:(CBService *)service error:(nullable NSError *)error 发现特性
+
+##与外设交互
+1. 【读】
+* characteristic(外设的服务)
+  - (void)readValueForCharacteristic:(CBCharacteristic *)characteristic
+
+2. 【写】
+* data(写入外设的数据)         characteristic(指定写入的服务) 
+  - (void)writeValue:(NSData *)data forCharacteristic:(CBCharacteristic *)characteristic type:(CBCharacteristicWriteType)type
+
+3. 【通知】
+* enabled(是否打开通知，YES开 NO关)      characteristic(指定写入的服务)
+  - (void)setNotifyValue:(BOOL)enabled forCharacteristic:(CBCharacteristic *)characteristic
+
+4. 【读/通知  回调方法】
+* -(void)peripheral:(CBPeripheral *)peripheral didUpdateValueForCharacteristic:(CBCharacteristic *)characteristic error:(nullable NSError *)error
+
+5. 【写 回调】
+* -(void)peripheral:(CBPeripheral *)peripheral didWriteValueForCharacteristic:(CBCharacteristic *)characteristic error:(nullable NSError *)error
