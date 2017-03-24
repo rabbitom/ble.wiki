@@ -52,7 +52,7 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以�
 
 ## 初始化CBCentralManager
 ```
-centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil options:nil];
+centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil options:@{CBCentralManagerOptionShowPowerAlertKey:@YES}];
 ```
 其中：
 
@@ -65,8 +65,8 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
   }
   ```
   系统回调此方法时，程序应当检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。  
-  如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。  
-* 如果手机蓝牙没有打开，初始化CBCentralManager会触发系统弹出提示。
+  如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。
+* options是参数字典，如上设置可以在手机蓝牙没有打开的情况下触发系统提示：“打开蓝牙来允许APP连接到配件”，用户点击“设置”就可以直达蓝牙开关设置界面（但打开开关后没有办法快速返回应用，只能退出设置，手动回到APP）。
 
 ## 扫描外设
 * 通过调用- (void)scanForPeripheralsWithServices:(nullable NSArray<CBUUID *> *)serviceUUIDs options:(nullable NSDictionary<NSString *, id> *)options方法来扫描Peripheral
