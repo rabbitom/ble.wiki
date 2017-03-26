@@ -1,6 +1,5 @@
 # 概览
-iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以“CB”开头。  
-官方文档：  
+iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以“CB”开头，官方文档：  
 * [Core Bluetooth Programming Guide](https://developer.apple.com/library/content/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/AboutCoreBluetooth/Introduction.html#//apple_ref/doc/uid/TP40013257)
 * [CoreBluetooth API Reference](https://developer.apple.com/reference/corebluetooth)
  
@@ -70,7 +69,7 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
 
 * 参数：
 
-  * `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
+  * `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：  
   ```
   - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
       if(centra.state == CBManagerStatePoweredOn) {
