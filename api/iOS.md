@@ -50,6 +50,11 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以�
 
 # 使用步骤和方法
 
+## 添加隐私声明（iOS10以上）
+在Info.plist里添加“Privacy - Bluetooth Peripheral Usage Description”，用于向用户显示使用蓝牙的提示，内容可以自己填，比如“使用蓝牙连接您的设备”。这一点是必要的，否则应用上传到iTunesConnect时会出错。  
+**提示的显示时机**  
+**在iOS10系统上运行时的问题**
+
 ## 引用CoreBluetooth
 ```
 #import <CoreBluetooth/CoreBluetooth.h>
