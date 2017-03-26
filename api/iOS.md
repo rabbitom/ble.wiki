@@ -83,9 +83,25 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
 * 代码片段：[init-cbcentralmanager.m](http://git.oschina.net/erabbit/codes/mvhnygs03kj9pz1el72t498)
 
 ## 扫描外设
-* 通过调用- (void)scanForPeripheralsWithServices:(nullable NSArray<CBUUID *> *)serviceUUIDs options:(nullable NSDictionary<NSString *, id> *)options方法来扫描Peripheral
-* 搜索到外设后会通过- (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary<NSString *, id> *)advertisementData RSSI:(NSNumber *)RSSI方法回调
-* 停止扫描外设- (void)stopScan
+* 开始扫描
+  ```
+  [centralManager scanForPeripheralsWithServices:nil, options: nil];
+  ```
+  可以提供一个services参数（CBUUID的数组），只扫描包含指定服务的设备。
+* 停止扫描
+  ```
+  [centralManager stopScan];
+  ```
+  扫描不会自动停止，应用程序应当自己设置一个定时器，扫描一段时间后调用停止方法，或通过用户取消触发停止。
+* 接收回调
+  ```
+  - (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary<NSString *, id> *)advertisementData RSSI:(NSNumber *)RSSI {
+
+  }
+  ```
+  当扫描到从设备以后，CBCentralManager会调用delegate对象的这个方法。  
+  参数advertisementData是一个字典，保存从设备发送的广播，其中
+CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​Service​UUIDs​Key是服务UUID，这两项一般都有，此外可能还包括[其他一些信息](https://developer.apple.com/reference/corebluetooth/cbcentralmanagerdelegate/advertisement_data_retrieval_keys?language=objc)。
 
 ## 连接外设(CBCentralManagerDelegate)
 * 连接外设- (void)connectPeripheral:(CBPeripheral *)peripheral options:(nullable NSDictionary<NSString *, id> *)options
