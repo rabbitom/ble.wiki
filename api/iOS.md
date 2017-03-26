@@ -69,7 +69,8 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
 
 * 参数：
 
-  * `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：  
+  * `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
+  
   ```
   - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
       if(centra.state == CBManagerStatePoweredOn) {
@@ -86,17 +87,20 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
 
 ## 扫描外设
 * 开始扫描
+
   ```
   [centralManager scanForPeripheralsWithServices:nil, options: nil];
   ```
   `services`参数是一个包含服务UUID的数组，若不为nil则只扫描包含指定服务的设备；`options` 参数是一个字典，如果设置
 CBCentral​Manager​Scan​Option​Allow​Duplicates​Key为YES，则可以在每次接收到从设备的广播后都回调，默认为NO，每个从设备只回调一次。
 * 停止扫描
+
   ```
   [centralManager stopScan];
   ```
   扫描不会自动停止，应用程序应当自己设置一个定时器，扫描一段时间后调用停止方法，或通过用户取消触发停止。
 * 接收回调
+  
   ```
   - (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary<NSString *, id> *)advertisementData RSSI:(NSNumber *)RSSI {
 
