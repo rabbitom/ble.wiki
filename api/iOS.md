@@ -1,6 +1,6 @@
 # 概览
 官方文档：[Core Bluetooth Programming Guide](https://developer.apple.com/library/content/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/AboutCoreBluetooth/Introduction.html#//apple_ref/doc/uid/TP40013257)  
-iOS系统的BLE API存在于CoreBluetooth Framework当中，其中的类都以“CB”开头。手机通常作为主设备连接其他蓝牙设备，也可以作为从设备被 其他设备搜索和连接，本文只讨论手机作为主设备的情况，有关的类和方法如下：
+iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以“CB”开头。手机通常作为主设备连接其他蓝牙设备，也可以作为从设备发送广播、被其他设备搜索和连接，本文只讨论作主设备的情况，有关的类和方法如下：
 
 * CBCentralManager 本机（主设备）
   * 属性
