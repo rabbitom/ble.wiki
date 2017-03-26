@@ -46,8 +46,10 @@ iBeacon是苹果公司基于BLE标准设计的一种室内定位技术，由手�
 iBeacon可用于在博物馆中实现自动讲解，或在商场中确定用户当前所在的门店等，微信“摇一摇”的“摇周边”功能就是通过iBeacon实现的。
 
 # 支持BLE的手机
-iOS：iPhone4S（iOS5）以上的设备都支持BLE，既可作主设备也可作从设备；  
-Android：Android 4.3（API Level 18）版本开始支持BLE（需确认手机硬件支持蓝牙4.0），但只能作主设备，Android 5.0（API Level 21）开始也可作为从设备。
+ 系统|硬件要求|软件要求
+---|-------|------
+iOS|iPhone4S以上|iOS5以上；iOS6以上支持从设备色角
+Android|支持蓝牙4.0|Android 4.3（API Level 18）；Android 5.0（API Level 21）以上支持从设备角色
 
 # 支持BLE的芯片
 TI：CC2540/CC2541，CC2640/CC2650  
