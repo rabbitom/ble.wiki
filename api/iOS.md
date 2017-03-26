@@ -99,8 +99,8 @@ CBCentral​Manager​Scan​Option​Allow​Duplicates​Key为YES，则可以
   [centralManager stopScan];
   ```
   扫描不会自动停止，应用程序应当自己设置一个定时器，扫描一段时间后调用停止方法，或通过用户取消触发停止。
-* 接收回调
-  
+* 回调
+
   ```
   - (void)centralManager:(CBCentralManager *)central didDiscoverPeripheral:(CBPeripheral *)peripheral advertisementData:(NSDictionary<NSString *, id> *)advertisementData RSSI:(NSNumber *)RSSI {
 
@@ -112,15 +112,18 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
 
 ## 连接外设
 * 连接
+  
   ```
   [centralManager connectPeripheral:peripheral options:nil];
   ```
   peripheral是扫描时返回的CBPeripheral对象，代表一个从设备；options是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，一般不需要设置。
 * 断开连接
+  
   ```
   [centralManager cancelPeripheralConnection:peripheral];
   ```
-* 接收回调
+* 回调
+  
   ```
   #pragma mark - CBCentralManagerDelegate
 
@@ -140,6 +143,7 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
 
 ## 发现服务和特征
 * 发现服务
+  
   ```
   peripheral.delegate = self;
 
@@ -148,6 +152,7 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
   与设备连接成功后，应当发现设备提供的服务，`services`是一个服务UUID数组，可以只发现指定的服务。  
   服务发现的结果通过回调方法返回，因此要提前设置好peripheral的委托对象。
 * 接收回调并发现特征
+  
   ```
   #pragma mark - CBPeripheralDelegate
   
@@ -183,12 +188,14 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
 * 发送数据
 
   主设备通过写特征值向从设备发送数据，因此发送数据之前要确定数据发往哪个特征（characteristic）。
+  
   ```
   Byte bytes[] = {1, 2 ,3};
   NSData *data = [NSData dataWithBytes: bytes];
   [peripheral writeValue: data forCharactristic: charactristic type: CBCharacteristic​Write​With​Response];
   ```
   通过peripheral的委托接收操作结果的回调：
+  
   ```
   #pragma mark - CBPeripheralDelegate
 
@@ -201,10 +208,12 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
 
   有两种方式可以获取从设备的数据：一是主动读特征值；二是打开特征的通知，当从设备有数据产生时主动发给主设备。
   * 读特征值
+    
     ```
     [peripheral readValueForCharacteristic:characteristic];
     ```
   * 开启和关闭通知
+    
     ```
     [peripheral setNotifyValue:enabled forCharacteristic:characteristic];
     ```
@@ -212,6 +221,7 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
   * 接收回调
 
     读特征值和接收通知通过同一个回调方法返回数据：
+    
     ```
     #pragma mark - CBPeripheralDelegate
 
