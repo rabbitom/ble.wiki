@@ -18,3 +18,4 @@
   * 方法：getCharacteristic(UUID), getCharacteristics()
 * BluetoothGattCharacteristic：特征
 * BluetoothGattDescriptor：描述符，通过写描述符使能特征通知，通过（BluetoothGattCallback）回调函数接收特征改变通知
+# 使用步骤和方法
