@@ -19,7 +19,7 @@
 * BluetoothGattCharacteristic：特征
 * BluetoothGattDescriptor：描述符，通过写描述符使能特征通知，通过（BluetoothGattCallback）回调函数接收特征改变通知
 # 使用步骤和方法
-##添加权限
+## 添加权限
     //允许程序连接到已配对的蓝牙设备
     <uses-permission android:name="android.permission.BLUETOOTH"/>
     
@@ -37,14 +37,14 @@
         Toast.makeText(this, "该设备不支持BLE", Toast.LENGTH_SHORT).show(); 
         finish();
     }
-##获取BluetoothAdapter   
+## 获取BluetoothAdapter   
 BluetoothAdapter表示本地蓝牙适配器（蓝牙无线装置）。 BluetoothAdapter 是所有蓝牙交互的入口点。 利用它可以发现其他蓝牙设备，查询绑定（配对）设备的列表，使用已知的 MAC 地址实例化。 
 获取方法：
 
 	BluetoothManager bluetoothManager =(BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE); 
 	
 	BluetoothAdapter bluetoothAdapter = bluetoothManager.getAdapter();
-##判断设备蓝牙是否开启
+## 判断设备蓝牙是否开启
 蓝牙未开启则弹框请求，在onActivityResult回调内处理之后逻辑
 
     if (mBluetoothAdapter == null || !mBluetoothAdapter.isEnabled()) {
@@ -54,7 +54,7 @@ BluetoothAdapter表示本地蓝牙适配器（蓝牙无线装置）。 Bluetooth
      }else{
         scanLeDevice();//扫描设备
      }
-##扫描外设
+## 扫描外设
 
 	private void scanLeDevice() {
 		//申请权限
@@ -83,7 +83,7 @@ BluetoothAdapter表示本地蓝牙适配器（蓝牙无线装置）。 Bluetooth
     			}
     	};
 
-##连接外设
+## 连接外设
 扫描获取到相应设备后，即可以在主设备与从设备之间建立连接。返回一个BluetoothGatt对象，此对象用来对主设进行一些操作，比如断开连接
 
     //三个参数：(Context，autoConnect，BluetoothGattCallback)；
@@ -120,7 +120,7 @@ BluetoothGattCallback mGattCallback = new BluetoothGattCallback() {
 
 ```    
 
-##发现服务和特征
+## 发现服务和特征
 ```
 private void displayGattServices(List<BluetoothGattService> gattServices) {
 	for (BluetoothGattService gattService : gattServices) {
@@ -130,7 +130,7 @@ private void displayGattServices(List<BluetoothGattService> gattServices) {
 ```
 
 
-##接收通知
+## 接收通知
 以下代码是打开特征的通知，当从设备有数据产生时主动发给主设备。
 ```
 private BluetoothGatt mBluetoothGatt;
@@ -155,7 +155,7 @@ public void onCharacteristicChanged(BluetoothGatt gatt,
     }
 ```
 
-##释放资源
+## 释放资源
 使用完BLE设备后记得释放相应资源
 ```
 public void close() {
