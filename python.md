@@ -50,3 +50,6 @@ peri.disconnect();
 ```
 ## 注意事项
 该库目前没有提供关于Descriptor的任何操作。
+
+## 其他
+尝试过其它python库[Adafruit_Python_BluefruitLE](https://github.com/adafruit/Adafruit_Python_BluefruitLE)，不过这个库只支持Bluefruit LE类型的ble设备，对于TI SensorTag等设备无法扫描出来。另外就是在python3.6下运行会报错，python2.7运行是可以的
