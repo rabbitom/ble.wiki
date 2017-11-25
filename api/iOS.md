@@ -116,7 +116,8 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
   ```
   [centralManager connectPeripheral:peripheral options:nil];
   ```
-  peripheral是扫描时返回的CBPeripheral对象，代表一个从设备；options是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，一般不需要设置。
+  peripheral是扫描时返回的CBPeripheral对象，代表一个从设备；options是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，一般不需要设置。  
+  **注意：**如果在didDiscoverPeripheral回调函数中连接设备，应当用performSelectorOnMainThread从主线程中调用，否则没有反应（connectPeripheral正常执行未出错，但实际连接不上，连接成功和连接失败的回调都没有被调用，在iOS9.3中测试发现）。代码片段：[iOS-BLE-ConnectPeripheral.m](https://gitee.com/erabbit/codes/czg12tmuornyxpqwve8l510)
 * 断开连接
   
   ```
