@@ -67,23 +67,20 @@ iOS系统的BLE API存在于CoreBluetooth Framework当中，相关的类都以�
 centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil options:@{CBCentralManagerOptionShowPowerAlertKey:@YES}];
 ```
 
-* 参数：
-
-  * `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
-    
-    ```
-    - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
-        if(centra.state == CBManagerStatePoweredOn) {
-            //蓝牙已准备好
-        }
-    }
-    ```
-    系统回调此方法时，程序应当检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。  
-    如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。
-  * `options`是选项字典，将CBCentralManagerOptionShowPowerAlertKey设置为YES（默认是NO）可以在手机蓝牙没有打开的情况下触发系统提示，用户点击“设置”就可以直达蓝牙开关界面（开关打开后没有办法自动返回应用，只能退出设置，手动回到APP）。  
-    ![iOS系统打开蓝牙的提示](https://github.com/rabbitom/ble/wiki/images/ios-enable-ble.png "打开蓝牙来允许APP连接到配件")
-
 * 代码片段：[init-cbcentralmanager.m](http://git.oschina.net/erabbit/codes/mvhnygs03kj9pz1el72t498)
+* `delegate`是实现了CBCentralManagerDelegate协议的对象，用于接收回调，必选方法只有一个：
+  
+  ```
+  - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
+      if(centra.state == CBManagerStatePoweredOn) {
+          //蓝牙已准备好
+      }
+  }
+  ```
+  系统回调此方法时，程序应当检查central的state属性，如果是PoweredOn表示蓝牙已经打开并准备好，可以执行后续操作。  
+  如果应用程序需要在启动后自动执行蓝牙操作，比如开始扫描设备，那么应当先检查CBCentralManager对象的state，或在此回调中触发，否则可能因蓝牙没有准备好而失败。
+* `options`是选项字典，将CBCentralManagerOptionShowPowerAlertKey设置为YES（默认是NO）可以在手机蓝牙没有打开的情况下触发系统提示，用户点击“设置”就可以直达蓝牙开关界面（开关打开后没有办法自动返回应用，只能退出设置，手动回到APP）。  
+  ![iOS系统打开蓝牙的提示](https://github.com/rabbitom/ble/wiki/images/ios-enable-ble.png "打开蓝牙来允许APP连接到配件")
 
 ## 扫描外设
 * 开始扫描
@@ -91,7 +88,8 @@ centralManager = [[CBCentralManager alloc] initWithDelegate:self queue:nil optio
   ```
   [centralManager scanForPeripheralsWithServices:nil, options: nil];
   ```
-  `services`参数是一个包含服务UUID的数组，若不为nil则只扫描包含指定服务的设备；`options` 参数是一个字典，如果设置
+  * `services`参数是一个包含服务UUID的数组，若不为nil则只扫描包含指定服务的设备。
+  * `options` 参数是一个字典，如果设置
 CBCentral​Manager​Scan​Option​Allow​Duplicates​Key为YES，则可以在每次接收到从设备的广播后都回调，默认为NO，每个从设备只回调一次。
 * 停止扫描
 
@@ -116,8 +114,11 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
   ```
   [centralManager connectPeripheral:peripheral options:nil];
   ```
-  peripheral是扫描时返回的CBPeripheral对象，代表一个从设备；options是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，一般不需要设置。  
-  **注意：**如果在didDiscoverPeripheral回调函数中连接设备，应当用performSelectorOnMainThread从主线程中调用，否则没有反应（connectPeripheral正常执行未出错，但实际连接不上，连接成功和连接失败的回调都没有被调用，在iOS9.3中测试发现）。代码片段：[iOS-BLE-ConnectPeripheral.m](https://gitee.com/erabbit/codes/czg12tmuornyxpqwve8l510)
+  * 代码片段：[iOS-BLE-ConnectPeripheral.m](https://gitee.com/erabbit/codes/czg12tmuornyxpqwve8l510) 
+  * `peripheral`是扫描时返回的CBPeripheral对象，代表一个从设备。
+  * `options`是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，默认不显示。
+
+  如果在didDiscoverPeripheral回调函数中连接设备，应当用performSelectorOnMainThread从主线程中调用，否则没有反应（connectPeripheral正常执行未出错，但实际连接不上，连接成功和连接失败的回调都没有被调用，在iOS9.3中测试发现）。  
 * 断开连接
   
   ```
