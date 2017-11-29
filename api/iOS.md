@@ -116,7 +116,7 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
   ```
   * 代码片段：[iOS-BLE-ConnectPeripheral.m](https://gitee.com/erabbit/codes/czg12tmuornyxpqwve8l510) 
   * `peripheral`是扫描时返回的CBPeripheral对象，代表一个从设备。
-  * `options`是选项字典，可以设置在APP处于后台的情况下当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框，默认不显示。
+  * `options`是选项字典，可以设置在APP退出后当与设备连接上、断开连接或收到设备发来的通知时由系统显示弹框以提示用户打开APP，默认不显示。但如果应用启用了蓝牙后台模式，则此设置无效。
 
   如果在didDiscoverPeripheral回调函数中连接设备，应当用performSelectorOnMainThread从主线程中调用，否则没有反应（connectPeripheral正常执行未出错，但实际连接不上，连接成功和连接失败的回调都没有被调用，在iOS9.3中测试发现）。  
 * 断开连接
@@ -231,3 +231,7 @@ CBAdvertisement​Data​Local​Name​Key是名称，CBAdvertisement​Data​
       NSLog(@"received data: %@", characteristic.value);
     }
     ```
+
+## 后台模式
+应用可打开蓝牙后台模式（在Info.plist中添加UIBackgroundModes键，值为bluetooth-central），这样APP退出后可在后台继续运行，有事件发生时，CBCentralManagerDelegate或CBPeripheralDelegate对应的回调函数将被执行。  
+应用还可以利用蓝牙状态保存和恢复机制，在后台进程被关闭时，由系统接替APP执行未完成的操作，当有事件发生时，再将应用加载回后台，并恢复CBCentralManager和相应的CBPeripheral对象。详见官方文档：[Core Bluetooth Background Processing for iOS Apps](https://developer.apple.com/library/content/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/CoreBluetoothBackgroundProcessingForIOSApps/PerformingTasksWhileYourAppIsInTheBackground.html#//apple_ref/doc/uid/TP40013257-CH7-SW1)
